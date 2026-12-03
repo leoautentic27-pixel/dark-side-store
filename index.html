@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="D4RK SIDE STORE - Loja gamer com jogos para PlayStation, Xbox e Steam.">
+
+    <meta name="theme-color" content="#090909">
+
+    <title>D4RK SIDE STORE | Loja Gamer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script src="./script.js" defer></script>
+
+    <!-- FIREBASE / AUTENTICAÇÃO -->
+    <script type="module" src="./auth.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <header class="cabecalho" id="cabecalho">
+
+        <a href="#inicio" class="logo" id="logo-inicio" aria-label="D4RK SIDE STORE - Início">
+            <span>D4RK</span> SIDE STORE
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#categorias">Plataformas</a>
+            <a href="#produtos-area">Catálogo</a>
+        </nav>
+
+        <!-- ÁREA DA CONTA -->
+
+        <div class="area-conta">
+
+            <button
+                id="abrir-conta"
+                class="botao-conta"
+                type="button">
+                MINHA CONTA
+            </button>
+
+            <div id="usuario-logado" hidden>
+
+                <span id="nome-usuario"></span>
+
+                <button
+                    id="sair-conta"
+                    type="button">
+                    SAIR
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CARRINHO -->
+
+        <button
+            class="carrinho"
+            id="abrir-carrinho"
+            type="button"
+            aria-label="Abrir carrinho de compras">
+
+            🛒 Carrinho
+
+            <span id="contador">0</span>
+
+        </button>
+
+    </header>
+
+
+    <!-- =========================================
+         MODAL DE LOGIN E CADASTRO
+    ========================================== -->
+
+    <div
+        id="modal-conta"
+        class="modal-conta"
+        hidden>
+
+        <div
+            class="conteudo-modal-conta"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-modal-conta">
+
+            <button
+                id="fechar-modal-conta"
+                class="fechar-modal-conta"
+                type="button"
+                aria-label="Fechar janela">
+                ×
+            </button>
+
+            <h2 id="titulo-modal-conta">
+                D4RK SIDE STORE
+            </h2>
+
+            <p>
+                Entre na sua conta ou crie seu cadastro.
+            </p>
+
+            <!-- FORMULÁRIO DE LOGIN -->
+
+            <form id="form-login">
+
+                <h3>ENTRAR NA CONTA</h3>
+
+                <label for="login-email">
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+                <label for="login-senha">
+                    Senha
+                </label>
+
+                <input
+                    type="password"
+                    id="login-senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required>
+
+                <button
+                    type="submit"
+                    id="botao-login">
+                    ENTRAR
+                </button>
+
+                <button
+                    type="button"
+                    id="recuperar-senha">
+                    Esqueci minha senha
+                </button>
+
+                <p>
+                    Não possui conta?
+
+                    <button
+                        type="button"
+                        id="mostrar-cadastro">
+                        Criar conta
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- FORMULÁRIO DE CADASTRO -->
+
+            <form id="form-cadastro" hidden>
+
+                <h3>CRIAR CONTA</h3>
+
+                <label for="cadastro-nome">
+                    Nome
+                </label>
+
+                <input
+                    type="text"
+                    id="cadastro-nome"
+                    placeholder="Digite seu nome"
+                    autocomplete="name"
+                    maxlength="100"
+                    required>
+
+                <label for="cadastro-email">
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="cadastro-email"
+                    placeholder="Digite seu e-mail real"
+                    autocomplete="email"
+                    required>
+
+                <label for="cadastro-senha">
+                    Criar senha
+                </label>
+
+                <input
+                    type="password"
+                    id="cadastro-senha"
+                    placeholder="Crie uma senha"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required>
+
+                <label for="cadastro-confirmar-senha">
+                    Confirmar senha
+                </label>
+
+                <input
+                    type="password"
+                    id="cadastro-confirmar-senha"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required>
+
+                <label class="mostrar-senha">
+
+                    <input
+                        type="checkbox"
+                        id="mostrar-senhas">
+
+                    Mostrar senhas
+
+                </label>
+
+                <button
+                    type="submit"
+                    id="botao-cadastro">
+                    CRIAR MINHA CONTA
+                </button>
+
+                <p>
+                    Já possui uma conta?
+
+                    <button
+                        type="button"
+                        id="mostrar-login">
+                        Fazer login
+                    </button>
+                </p>
+
+            </form>
+
+            <p
+                id="mensagem-conta"
+                role="status"
+                aria-live="polite">
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         BANNER ROTATIVO
+    ========================================== -->
+
+    <section
+        class="banner-destaque"
+        id="inicio"
+        aria-label="Jogos em destaque">
+
+        <img
+            id="banner-imagem"
+            src="./imagens/gta-6-banner.jpg"
+            alt="Jogo em destaque">
+
+        <div class="banner-sombra"></div>
+
+        <div class="banner-conteudo">
+
+            <span class="banner-tag">
+                D4RK SIDE STORE • DESTAQUE
+            </span>
+
+            <h1 id="banner-titulo">
+                GRAND THEFT AUTO VI
+            </h1>
+
+            <p id="banner-descricao">
+                Explore Vice City em uma nova aventura da franquia Grand Theft Auto.
+            </p>
+
+            <div class="banner-inferior">
+
+                <strong id="banner-preco">
+                    R$ 449,90
+                </strong>
+
+                <button
+                    id="banner-comprar"
+                    type="button">
+                    VER JOGO →
+                </button>
+
+            </div>
+
+        </div>
+
+        <button
+            class="banner-seta banner-anterior"
+            id="banner-anterior"
+            type="button"
+            aria-label="Jogo anterior">
+            ❮
+        </button>
+
+        <button
+            class="banner-seta banner-proximo"
+            id="banner-proximo"
+            type="button"
+            aria-label="Próximo jogo">
+            ❯
+        </button>
+
+        <div
+            class="banner-indicadores"
+            id="banner-indicadores"
+            aria-label="Selecionar jogo em destaque">
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+
+    <main id="conteudo-loja">
+
+        <!-- PLATAFORMAS -->
+
+        <section
+            id="categorias"
+            class="secao-categorias">
+
+            <div class="cabecalho-secao">
+
+                <span class="subtitulo-secao">
+                    ENCONTRE SUA PLATAFORMA
+                </span>
+
+                <h2 class="titulo-secao">
+                    ESCOLHA SUA PLATAFORMA
+                </h2>
+
+                <p class="descricao-secao">
+                    Navegue pelos jogos disponíveis para sua plataforma.
+                </p>
+
+            </div>
+
+            <div class="filtros">
+
+                <button
+                    class="filtro ativo"
+                    data-plataforma="Todos"
+                    type="button">
+                    TODOS OS JOGOS
+                </button>
+
+                <button
+                    class="filtro"
+                    data-plataforma="PlayStation"
+                    type="button">
+                    PLAYSTATION
+                </button>
+
+                <button
+                    class="filtro"
+                    data-plataforma="Xbox"
+                    type="button">
+                    XBOX
+                </button>
+
+                <button
+                    class="filtro"
+                    data-plataforma="Steam"
+                    type="button">
+                    STEAM
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATÁLOGO DE JOGOS -->
+
+        <section
+            id="produtos-area"
+            class="secao-produtos">
+
+            <div class="catalogo-topo">
+
+                <div class="cabecalho-secao">
+
+                    <span class="subtitulo-secao">
+                        DESCUBRA SEU PRÓXIMO JOGO
+                    </span>
+
+                    <h2 class="titulo-secao">
+                        NOSSO CATÁLOGO
+                    </h2>
+
+                    <p class="descricao-secao">
+                        Confira os jogos disponíveis na D4RK SIDE STORE.
+                    </p>
+
+                </div>
+
+                <span
+                    id="total-produtos"
+                    class="total-produtos">
+                    0 jogos
+                </span>
+
+            </div>
+
+            <!-- PESQUISA E ORDENAÇÃO -->
+
+            <div class="controles-catalogo">
+
+                <div class="campo-pesquisa">
+
+                    <span aria-hidden="true">⌕</span>
+
+                    <input
+                        type="search"
+                        id="pesquisa"
+                        placeholder="Pesquisar jogo..."
+                        autocomplete="off"
+                        aria-label="Pesquisar jogos">
+
+                </div>
+
+                <select
+                    id="ordenacao"
+                    aria-label="Ordenar produtos">
+
+                    <option value="padrao">
+                        Ordenação padrão
+                    </option>
+
+                    <option value="menor-preco">
+                        Menor preço
+                    </option>
+
+                    <option value="maior-preco">
+                        Maior preço
+                    </option>
+
+                    <option value="a-z">
+                        Nome: A até Z
+                    </option>
+
+                    <option value="z-a">
+                        Nome: Z até A
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- PRODUTOS GERADOS PELO JAVASCRIPT -->
+
+            <div
+                id="produtos"
+                class="produtos">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         PÁGINA DO PRODUTO (ESTILO STEAM)
+    ========================================== -->
+
+    <section
+        id="pagina-produto"
+        class="pagina-produto"
+        aria-label="Detalhes do jogo"
+        hidden>
+
+        <div class="produto-fundo-blur" id="detalhe-fundo-blur"></div>
+
+        <div class="produto-container">
+
+            <!-- NAVEGAÇÃO SUPERIOR (BREADCRUMB + VOLTAR) -->
+
+            <div class="produto-barra-topo">
+
+                <button
+                    type="button"
+                    id="voltar-catalogo"
+                    class="botao-voltar">
+                    ← VOLTAR PARA A LOJA
+                </button>
+
+                <nav class="produto-caminho" aria-label="Caminho do produto">
+                    <span>Todos os Jogos</span>
+                    <span>›</span>
+                    <span id="detalhe-caminho-franquia">Franquia</span>
+                    <span>›</span>
+                    <strong id="detalhe-caminho-nome">Jogo</strong>
+                </nav>
+
+            </div>
+
+            <!-- TÍTULO PRINCIPAL DO JOGO -->
+
+            <div class="produto-cabecalho-titulo">
+                <span class="subtitulo-secao" id="detalhe-franquia">FRANQUIA</span>
+                <h1 id="detalhe-titulo">NOME DO JOGO</h1>
+            </div>
+
+            <!-- GRID PRINCIPAL ESTILO STEAM (MÍDIA À ESQUERDA, INFO À DIREITA) -->
+
+            <div class="produto-vitrine">
+
+                <!-- COLUNA ESQUERDA: GALERIA DE MÍDIA -->
+
+                <div class="produto-galeria">
+
+                    <div class="produto-midia-principal">
+                        <img
+                            id="detalhe-midia-ativa"
+                            src=""
+                            alt="Captura do jogo">
+                    </div>
+
+                    <div
+                        class="produto-miniaturas"
+                        id="detalhe-miniaturas"
+                        aria-label="Galeria de imagens do jogo">
+                    </div>
+
+                </div>
+
+                <!-- COLUNA DIREITA: CAPA, SINOPSE E PLATAFORMAS -->
+
+                <aside class="produto-lateral">
+
+                    <div class="produto-capa-lateral">
+                        <img
+                            id="detalhe-capa"
+                            src=""
+                            alt="Capa do jogo">
+                    </div>
+
+                    <p class="produto-sinopse" id="detalhe-descricao">
+                        Descrição do jogo.
+                    </p>
+
+                    <div class="produto-meta-lista">
+                        <div class="produto-meta-linha">
+                            <span>FRANQUIA:</span>
+                            <strong id="detalhe-meta-franquia">-</strong>
+                        </div>
+                        <div class="produto-meta-linha">
+                            <span>DISPONIBILIDADE:</span>
+                            <strong class="texto-verde" id="detalhe-meta-estoque">● Em estoque</strong>
+                        </div>
+                        <div class="produto-meta-linha">
+                            <span>ENTREGA:</span>
+                            <strong>Chave Digital Imediata</strong>
+                        </div>
+                    </div>
+
+                    <div class="produto-plataformas-bloco">
+                        <span>PLATAFORMAS DISPONÍVEIS:</span>
+                        <div class="produto-badges-plataformas" id="detalhe-plataformas"></div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <!-- CAIXA DE COMPRA ESTILO STEAM -->
+
+            <div class="produto-caixa-compra">
+
+                <div class="caixa-compra-texto">
+                    <h2>Comprar <span id="detalhe-titulo-compra">Jogo</span></h2>
+                    <p>Ativação digital oficial • Entrega instantânea após confirmação</p>
+                </div>
+
+                <div class="caixa-compra-acoes">
+
+                    <div class="caixa-compra-preco">
+                        <span class="etiqueta-preco">PREÇO FINAL</span>
+                        <strong id="detalhe-preco">R$ 0,00</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="detalhe-botao-comprar"
+                        class="botao-produto botao-comprar-detalhe">
+                        ADICIONAR AO CARRINHO
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SOBRE O JOGO / INFORMAÇÕES ADICIONAIS -->
+
+            <div class="produto-detalhes-extras">
+
+                <div class="produto-sobre">
+                    <h3 class="titulo-secao">SOBRE ESTE JOGO</h3>
+                    <p id="detalhe-sobre-texto">
+                        Prepare-se para mergulhar em uma experiência completa adquirindo sua cópia oficial na D4RK SIDE STORE.
+                    </p>
+                </div>
+
+                <div class="produto-recursos">
+                    <h3 class="titulo-secao">RECURSOS E BENEFÍCIOS</h3>
+                    <ul>
+                        <li>✔ Envio automático da chave de ativação</li>
+                        <li>✔ Suporte dedicado D4RK SIDE STORE</li>
+                        <li>✔ Produto 100% original com garantia vitalícia</li>
+                        <li>✔ Compatível com conquistas e recursos online oficiais</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FUNDO DO CARRINHO
+    ========================================== -->
+
+    <div
+        class="fundo-carrinho"
+        id="fundo-carrinho">
+    </div>
+
+
+    <!-- =========================================
+         PAINEL DO CARRINHO
+    ========================================== -->
+
+    <aside
+        class="painel-carrinho"
+        id="painel-carrinho"
+        aria-label="Carrinho de compras"
+        aria-modal="true">
+
+        <button
+            id="fechar-carrinho"
+            class="fechar-carrinho"
+            type="button"
+            aria-label="Fechar carrinho">
+            ×
+        </button>
+
+        <h2>SEU CARRINHO</h2>
+
+        <div
+            id="itens-carrinho"
+            class="itens-carrinho"
+            aria-live="polite">
+
+            <p class="carrinho-vazio">
+                Seu carrinho está vazio.
+            </p>
+
+        </div>
+
+        <p class="resumo-carrinho">
+            <span>Total: </span>
+            <strong id="valor-total">R$ 0,00</strong>
+        </p>
+
+        <button
+            id="limpar-carrinho"
+            class="botao-limpar"
+            type="button">
+            LIMPAR CARRINHO
+        </button>
+
+    </aside>
+
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================== -->
+
+    <footer>
+
+        <a
+            href="#inicio"
+            class="logo logo-rodape"
+            aria-label="D4RK SIDE STORE - Voltar ao início">
+
+            <span>D4RK</span> SIDE STORE
+
+        </a>
+
+        <p>
+            SUA EXPERIÊNCIA GAMER COMEÇA AQUI.
+        </p>
+
+        <div class="links-rodape">
+
+            <a href="#inicio">
+                Início
+            </a>
+
+            <a href="#categorias">
+                Plataformas
+            </a>
+
+            <a href="#produtos-area">
+                Catálogo
+            </a>
+
+        </div>
+
+        <span class="direitos">
+            © 2026 D4RK SIDE STORE - TODOS OS DIREITOS RESERVADOS.
+        </span>
+
+    </footer>
+
+</body>
+
+</html>
